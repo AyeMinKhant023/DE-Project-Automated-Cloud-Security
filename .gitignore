@@ -22,5 +22,7 @@ terraform.tfvars
 .env
 *.csv
 
-# Generated Lambda deployment archives
+# Generated Lambda deployment archives & Python cache
 *.zip
+__pycache__/
+*.pyc
