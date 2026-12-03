@@ -2,15 +2,17 @@ provider "aws" {
   region = var.aws_region
 }
 
-data "aws_eks_cluster_auth" "eks" {
-  count = var.enable_eks ? 1 : 0
-  name  = module.eks[0].cluster_name
-}
-
 provider "kubernetes" {
   host                   = try(module.eks[0].cluster_endpoint, null)
   cluster_ca_certificate = try(base64decode(module.eks[0].cluster_certificate_authority_data), null)
-  token                  = try(data.aws_eks_cluster_auth.eks[0].token, null)
+  dynamic "exec" {
+    for_each = var.enable_eks ? [1] : []
+    content {
+      api_version = "client.authentication.k8s.io/v1beta1"
+      command     = "aws"
+      args        = ["eks", "get-token", "--cluster-name", module.eks[0].cluster_name, "--region", var.aws_region]
+    }
+  }
 }
 
 # 1. VPC Module (6 Subnets across 2 AZs, NAT, IGW, Route Tables, DB Subnet Group)
