@@ -36,6 +36,8 @@ resource "aws_iam_role" "remediation_role" {
   }
 }
 
+data "aws_caller_identity" "current" {}
+
 resource "aws_iam_role_policy" "remediation_policy" {
   name = "de-project-waf-remediation-policy"
   role = aws_iam_role.remediation_role.id
@@ -59,7 +61,10 @@ resource "aws_iam_role_policy" "remediation_policy" {
           "wafv2:GetWebACL",
           "wafv2:UpdateWebACL"
         ]
-        Resource = var.web_acl_arn
+        Resource = [
+          var.web_acl_arn,
+          "arn:aws:wafv2:*:${data.aws_caller_identity.current.account_id}:regional/managedruleset/*/*"
+        ]
       }
     ]
   })
