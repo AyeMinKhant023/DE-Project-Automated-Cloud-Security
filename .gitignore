@@ -17,3 +17,10 @@ terraform.tfvars
 
 # macOS system files (Digital Footprints)
 .DS_Store
+
+# Environment files & credential exports with secrets
+.env
+*.csv
+
+# Generated Lambda deployment archives
+*.zip

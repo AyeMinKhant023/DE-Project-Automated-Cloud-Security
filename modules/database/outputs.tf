@@ -3,6 +3,11 @@ output "db_endpoint" {
   value       = aws_db_instance.database.endpoint
 }
 
+output "db_address" {
+  description = "Hostname of the RDS instance without port"
+  value       = aws_db_instance.database.address
+}
+
 output "db_instance_id" {
   description = "The RDS instance identifier"
   value       = aws_db_instance.database.identifier

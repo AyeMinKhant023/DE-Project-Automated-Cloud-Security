@@ -7,3 +7,8 @@ output "web_acl_id" {
   description = "The ID of the WAFv2 WebACL"
   value       = aws_wafv2_web_acl.main.id
 }
+
+output "web_acl_name" {
+  description = "The name of the WAFv2 WebACL"
+  value       = aws_wafv2_web_acl.main.name
+}

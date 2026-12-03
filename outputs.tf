@@ -47,3 +47,23 @@ output "db_endpoint" {
   description = "RDS MySQL connection endpoint"
   value       = module.database.db_endpoint
 }
+
+output "remediation_lambda_name" {
+  description = "Name of the Phase 7 WAF auto-remediation Lambda function"
+  value       = module.remediation.lambda_function_name
+}
+
+output "remediation_log_group" {
+  description = "CloudWatch Log Group for Phase 7 WAF auto-remediation"
+  value       = module.remediation.log_group_name
+}
+
+output "eks_cluster_name" {
+  description = "Name of the Amazon EKS cluster (null when enable_eks is false)"
+  value       = try(module.eks[0].cluster_name, null)
+}
+
+output "eks_update_kubeconfig_cmd" {
+  description = "Command to configure local kubectl access for the EKS cluster"
+  value       = var.enable_eks ? "aws eks update-kubeconfig --region ${var.aws_region} --name ${module.eks[0].cluster_name}" : null
+}

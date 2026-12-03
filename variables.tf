@@ -15,3 +15,15 @@ variable "db_password" {
   type        = string
   sensitive   = true
 }
+
+variable "enable_eks" {
+  description = "Deploy the Flask app on Amazon EKS (Phase 6) instead of legacy EC2 ASG"
+  type        = bool
+  default     = true
+}
+
+variable "app_image" {
+  description = "Container image URI for the hardened Flask application"
+  type        = string
+  default     = "ghcr.io/ayeminkhant023/de-project-app:latest"
+}

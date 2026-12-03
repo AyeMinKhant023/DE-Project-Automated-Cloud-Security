@@ -38,18 +38,18 @@ resource "aws_lb" "main" {
   }
 }
 
-# 3. Target Group (Forwarding to Flask on Port 5000)
+# 3. Target Group (Forwarding to Flask on Port 5000 or EKS NodePort 30500)
 resource "aws_lb_target_group" "app_tg" {
   name        = "de-project-app-tg"
-  port        = 5000
+  port        = var.target_port
   protocol    = "HTTP"
   vpc_id      = var.vpc_id
   target_type = "instance"
 
   health_check {
     enabled             = true
-    path                = "/"
-    port                = "5000"
+    path                = var.health_check_path
+    port                = tostring(var.target_port)
     protocol            = "HTTP"
     matcher             = "200"
     interval            = 30
