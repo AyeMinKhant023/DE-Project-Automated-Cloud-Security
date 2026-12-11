@@ -38,6 +38,11 @@ resource "aws_eks_cluster" "main" {
 
   enabled_cluster_log_types = ["api", "audit", "authenticator"]
 
+  # Stay on standard support pricing ($0.10/hr) instead of auto-enrolling in extended support
+  upgrade_policy {
+    support_type = "STANDARD"
+  }
+
   vpc_config {
     subnet_ids              = var.private_app_subnet_ids
     endpoint_private_access = true
@@ -97,6 +102,7 @@ resource "aws_eks_node_group" "app_nodes" {
   node_role_arn   = aws_iam_role.eks_node_role.arn
   subnet_ids      = var.private_app_subnet_ids
   instance_types  = var.node_instance_types
+  ami_type        = "AL2023_x86_64_STANDARD" # Amazon Linux 2 node AMIs are retired
   capacity_type   = "ON_DEMAND"
   disk_size       = 20
 

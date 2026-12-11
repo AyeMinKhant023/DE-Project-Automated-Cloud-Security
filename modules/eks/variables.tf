@@ -7,7 +7,7 @@ variable "cluster_name" {
 variable "kubernetes_version" {
   description = "Kubernetes control plane version for EKS"
   type        = string
-  default     = "1.31"
+  default     = "1.35"
 }
 
 variable "private_app_subnet_ids" {
